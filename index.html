@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>콩나물 반</title>
+<meta name="claude:search" content="콩나물 반의 담임 선생님이 되어 1년을 보내는 짧은 웹 이야기 게임. 출석을 부르고 물을 주며 아이들의 말에 답하면 졸업식까지 이어진다. 초록 타일 부엌과 노란 콩나물 그림, 합성 목소리가 나온다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="콩나물 반 담임 선생님의 1년">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 31Q10 20 17 12' stroke='%23e9dfb8' stroke-width='5' fill='none'/><ellipse cx='18' cy='10' rx='11' ry='8' fill='%23f6c832'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#22201c;--paper:#fffdf2;--line:#d9d2b8;--red:#cf3626;--green:#1d5549;--bean:#f6c832;
+--title:'Jua','Malgun Gothic','Apple SD Gothic Neo',sans-serif;--body:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#2c6b5d;color:var(--ink);font:17px/1.5 var(--body);word-break:keep-all;overflow:hidden;
+display:grid;grid-template-rows:minmax(0,1fr) auto;touch-action:manipulation}
+#stage{position:relative;overflow:hidden;container-type:size}
+#photo{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#14302ab8}
+#photo figure{margin:0;background:#fff;padding:12px 12px 0;transform:rotate(-2deg);animation:pop .35s ease-out}
+#photo img{display:block;width:min(74cqw,calc(100cqh - 110px),400px);aspect-ratio:1;object-fit:cover;background:#1a1512}
+#photo.old img{animation:develop 2.4s ease-out}
+#photo figcaption{font:400 20px/1.2 var(--title);text-align:center;padding:12px 0 14px}
+#flash{position:absolute;inset:0;z-index:6;background:#fff;opacity:0;pointer-events:none}
+#flash.on{animation:flash .7s ease-out}
+#credit{position:absolute;inset:auto 0 0;z-index:3;margin:0;padding:10px 16px;font-size:13px;color:#fff;text-align:center}
+#credit a{color:inherit}
+@keyframes pop{from{transform:translateY(60px) rotate(3deg);opacity:0}}
+@keyframes develop{from{filter:brightness(.05)}40%{filter:brightness(.15) sepia(.8)}}
+@keyframes flash{0%,25%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#photo figure,#photo.old img{animation:none}#flash.on{animation-duration:.2s}}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+header{position:absolute;inset:12px 16px auto;display:flex;justify-content:space-between;align-items:start;pointer-events:none}
+#week{font:400 20px/1.2 var(--title);color:#fff;background:var(--green);padding:9px 14px;border-radius:8px}
+#mute{pointer-events:auto;min-width:88px;background:var(--green);color:#fff;border-color:transparent}
+button{font:700 17px/1.3 var(--body);min-height:48px;padding:10px 18px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:hover:not(:disabled){background:#fff3c2}
+button:active:not(:disabled){transform:translateY(2px)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.main{background:var(--bean)}
+#panel{background:var(--paper);border-top:6px solid var(--green);padding:14px max(16px,calc(50vw - 440px)) 18px}
+#roll{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:1px solid var(--line);margin-bottom:12px}
+#roll button{border:0;border-right:1px solid var(--line);border-radius:0;background:none;padding:4px 2px;min-height:58px;font-size:15px;display:grid;align-content:center;justify-items:center;color:var(--ink)}
+#roll button:disabled{cursor:default}
+#roll button.can{background:#fff0b0}
+#roll i{font:400 19px/1.1 var(--title);color:var(--red);height:21px}
+#who{font:400 18px/1.2 var(--title);color:var(--green);min-height:22px}
+#text{font-size:20px;line-height:1.5;min-height:60px;margin:2px 0 10px}
+#acts{display:flex;flex-wrap:wrap;gap:10px;min-height:50px}
+#cover,#sheet{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:16px;overflow:auto}
+#cover{place-items:start center;padding-top:clamp(20px,5vh,70px);text-align:center;color:#fff}
+#cover h1{font:400 clamp(44px,9vw,84px)/1.05 var(--title);margin:0 0 12px}
+#cover p{margin:0;font-size:18px}
+#sheet{background:#174a3f;z-index:4}
+#sheet article{background:var(--paper);width:min(620px,100%);padding:22px 24px;margin:auto}
+#sheet h2{font:400 30px/1.1 var(--title);margin:0 0 4px}
+#sheet p{margin:0 0 10px}
+#sheet dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;font-size:16px}
+#sheet dt,#sheet dd{margin:0;padding:6px 0;border-top:1px solid var(--line)}
+#sheet dt{font-weight:700}
+[hidden]{display:none!important}
+@media(max-width:620px){
+#roll{grid-template-columns:repeat(5,minmax(0,1fr))}#roll button{min-height:46px;border-bottom:1px solid var(--line);font-size:14px}
+#text{font-size:18px;min-height:81px}#acts button{flex:1 1 100%}#acts{min-height:106px;align-content:start}
+#sheet article{padding:18px 16px}#sheet dl{font-size:15px}}
+@media(max-height:560px){#text{min-height:30px;font-size:17px}#roll button{min-height:38px}#panel{padding-block:8px}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <header hidden><div id="week">3월</div><button id="mute" aria-pressed="false">소리 끄기</button></header>
+  <section id="cover"><div><h1>콩나물 반</h1><p>우리 반은 아홉 명입니다.</p></div></section>
+  <section id="sheet" hidden></section>
+  <section id="photo" hidden><figure><img id="pic" alt=""><figcaption id="cap"></figcaption></figure></section>
+  <div id="flash"></div>
+  <p id="credit" hidden>사진: <a href="https://commons.wikimedia.org/wiki/File:Kongnamul_(soybean_sprout)_2.jpg">Hyeon-Jeong Suk, CC BY 2.0</a> / <a href="https://commons.wikimedia.org/wiki/File:Kongnamul_(soybean_sprout).jpg">parkyang1021, CC BY 2.5</a> / <a href="https://commons.wikimedia.org/wiki/File:콩나물국_-_Kongnamul_Guk_-_Bean_sprout_soup.jpg">한국관광공사, 공공누리 1유형</a></p>
+</main>
+<section id="panel" aria-label="이야기">
+  <div id="roll" aria-label="출석부"></div>
+  <div id="who"></div>
+  <div id="text" aria-live="polite"></div>
+  <div id="acts"></div>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i), wait=ms=>new Promise(r=>setTimeout(r,ms));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 수강생 ---------- */
+const ROSTER=[
+ {id:'asak',name:'김아삭',x:-72,row:1,size:1.05,pitch:330,lean:.02},
+ {id:'tong',name:'이통통',x:38,row:1,size:1.25,pitch:215,lean:-.02},
+ {id:'birin',name:'박비린',x:-165,row:1,size:1,pitch:250,lean:-.1},
+ {id:'root',name:'정뿌리',x:150,row:1,size:.95,pitch:370,lean:.1},
+ {id:'daedu',name:'최대두',pitch:120},
+ {id:'siru',name:'한시루',x:-120,row:0,size:1,pitch:190,lean:-.05},
+ {id:'dabal',name:'강다발',x:-25,row:0,size:.92,pitch:300,lean:0},
+ {id:'meori',name:'윤머리',x:98,row:0,size:1.35,pitch:270,lean:.03},
+ {id:'sukju',name:'나숙주',x:172,row:0,size:.62,pitch:430,lean:.08,thin:1}];
+const by=Object.fromEntries(ROSTER.map(s=>[s.id,s]));
+const PLANTS=ROSTER.filter(s=>s.row!=null), BOILED=PLANTS.filter(s=>s.id!=='sukju');
+let S,mem;
+function reset(){
+  S={scene:'siru',cloth:1,week:1,board:'',pour:0,lid:0,fire:0,bean:1,eaten:0,rice:0,belly:0,crowd:0,dark:0,spoon:0,talk:null,shake:0};
+  mem={opened:0};
+  PLANTS.forEach(s=>{s.h=26;s.drop=0;s.hop=0;s.sleep=s.id==='birin';});
+}
+
+/* ---------- 소리: 한글 모음을 포먼트로 흉내 내는 목소리 ---------- */
+let ac,out,muted=false,noiseBuf,boilGain,waterGain;
+const A=[850,1300],E=[500,2000],AE=[650,1900],EO=[620,1000],O=[430,800],U=[330,800],EU=[350,1300],I=[280,2300];
+const V=[A,AE,A,AE,EO,E,EO,E,O,A,AE,[480,1900],O,U,EO,E,[300,1900],U,EU,[330,1900],I];
+function audio(){
+  if(ac){if(ac.state==='suspended')ac.resume().catch(()=>{});return}
+  try{
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    out=ac.createGain();out.gain.value=muted?0:.8;out.connect(ac.destination);
+    noiseBuf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);
+    const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const loop=f=>{const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;s.loop=true;b.type='bandpass';b.frequency.value=f;b.Q.value=.7;g.gain.value=0;s.connect(b).connect(g).connect(out);s.start();return g};
+    boilGain=loop(260);waterGain=loop(1900);
+  }catch(e){ac=null}
+}
+function syll(ch,pitch,o={}){
+  if(!ac||ch<'가'||ch>'힣')return;
+  const c=ch.charCodeAt(0)-44032,[f1,f2]=V[Math.floor(c%588/28)],nasal=[2,6].includes(Math.floor(c/588));
+  const t=ac.currentTime+.005,d=o.dur||.1,f0=pitch*(o.flat?1:.94+Math.random()*.14);
+  const src=ac.createOscillator(),env=ac.createGain(),lp=ac.createBiquadFilter();
+  src.type='sawtooth';src.frequency.setValueAtTime(f0*1.1,t);src.frequency.linearRampToValueAtTime(f0*(o.fall||.95),t+d);
+  lp.type='lowpass';lp.frequency.value=o.muffle||6000;
+  env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime((o.gain||1)*.5,t+(nasal?.05:.012));
+  env.gain.setValueAtTime((o.gain||1)*.5,t+d*.6);env.gain.linearRampToValueAtTime(0,t+d);
+  [[f1,1],[f2,.7],[2900,.25]].forEach(([f,g])=>{const b=ac.createBiquadFilter(),k=ac.createGain();b.type='bandpass';b.Q.value=7;k.gain.value=g;
+    if(nasal){b.frequency.setValueAtTime(f*.55,t);b.frequency.linearRampToValueAtTime(f*1.15,t+.06)}else b.frequency.value=f*1.15;
+    src.connect(b).connect(k).connect(env)});
+  env.connect(lp).connect(out);src.start(t);src.stop(t+d+.02);
+}
+function burst(f,d,g,type='bandpass'){if(!ac)return;const t=ac.currentTime,s=ac.createBufferSource(),b=ac.createBiquadFilter(),e=ac.createGain();s.buffer=noiseBuf;b.type=type;b.frequency.value=f;b.Q.value=1.5;e.gain.setValueAtTime(g,t);e.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(b).connect(e).connect(out);s.start(t,Math.random());s.stop(t+d)}
+function tone(f,to,d,g,type='sine'){if(!ac)return;const t=ac.currentTime,s=ac.createOscillator(),e=ac.createGain();s.type=type;s.frequency.setValueAtTime(f,t);s.frequency.exponentialRampToValueAtTime(to,t+d);e.gain.setValueAtTime(g,t);e.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(e).connect(out);s.start(t);s.stop(t+d)}
+const sfx={stamp(){burst(300,.09,.9);tone(140,60,.1,.5)},plop(){tone(300,900,.12,.35)},
+ lid(){[523,1187,1876,2733].forEach((f,i)=>tone(f,f*.995,1.3-i*.2,.16));burst(2500,.08,.5)},
+ crunch(){for(let i=0;i<5;i++)setTimeout(()=>burst(2600+Math.random()*1500,.045,1),i*38)},
+ slurp(){tone(240,900,.45,.12,'triangle');burst(1500,.45,.35)},cloth(){burst(900,.35,.4)},
+ belly(){tone(75,42,.9,.8);tone(110,55,.6,.35)}};
+const level=(g,v)=>{if(ac&&g)g.gain.setTargetAtTime(v,ac.currentTime,.12)};
+$('mute').onclick=()=>{muted=!muted;audio();if(ac)out.gain.value=muted?0:.8;$('mute').textContent=muted?'소리 켜기':'소리 끄기';$('mute').setAttribute('aria-pressed',muted)};
+
+/* ---------- 출석부와 대사 ---------- */
+let pick=null;
+$('roll').innerHTML=ROSTER.map(s=>`<button id="r-${s.id}" disabled>${s.name}<i></i></button>`).join('');
+ROSTER.forEach(s=>$('r-'+s.id).onclick=()=>pick&&pick(s.id));
+const mark=(id,m)=>{$('r-'+id).lastChild.textContent=m;if(m)sfx.stamp()};
+const clearMarks=()=>ROSTER.forEach(s=>mark(s.id,''));
+const canCall=ids=>ROSTER.forEach(s=>{const b=$('r-'+s.id),on=ids.includes(s.id);b.disabled=!on;b.classList.toggle('can',on)});
+
+let skip=null,only=null;
+// 선택지: 나타난 직후의 연타는 무시하고, 버튼이 하나뿐이면 그림을 눌러도 진행된다
+function ask(opts,{deliberate}={}){
+  return new Promise(res=>{
+    const born=performance.now(),box=$('acts');box.innerHTML='';
+    const done=i=>{if(performance.now()-born<220)return;only=null;box.innerHTML='';audio();res(i)};
+    opts.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;if(opts.length===1||i===0&&deliberate)b.className='main';b.onclick=()=>done(i);box.append(b)});
+    if(opts.length===1&&!deliberate){only=()=>done(0);box.firstChild.focus({preventScroll:true})}
+  });
+}
+$('cv').onclick=$('text').onclick=$('photo').onclick=$('cover').onclick=()=>{if(skip)skip();else if(only)only()};
+addEventListener('keydown',e=>{if(skip&&(e.key===' '||e.key==='Enter')){e.preventDefault();skip()}});
+
+async function type(who,text,o={}){
+  const s=by[who];$('who').textContent=o.as??(s?s.name:'');$('acts').innerHTML='';
+  const T=$('text');T.textContent='';S.talk=s?who:null;if(s){s.hop=1;if(S.lid>.9)S.shake=1}
+  let fast=false;skip=()=>fast=true;
+  const solo=/^네[.!?]*$/.test(text);
+  for(let i=0;i<text.length;i++){
+    T.textContent=text.slice(0,i+1);const c=text[i];
+    if(s&&!fast)syll(c,s.pitch*1.2,{muffle:o.muffle,gain:o.gain,...(i===0&&c==='네'?{dur:solo?.34:.2,fall:text[1]==='!'?1.12:.72}:{})});
+    if(!fast)await wait(s?(/[.,!?]/.test(c)?150:62):26);
+  }
+  skip=null;S.talk=null;
+}
+async function say(who,text,o){await type(who,text,o);await ask(['다음'])}
+async function choose(who,text,opts,o){await type(who,text,o);return ask(opts)}
+
+/* ---------- 사진: 찍을 때는 그림, 사진첩에서는 진짜 콩나물 ---------- */
+const remote=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=960';
+const PHOTOS={
+ class:{cap:'입학식, 다 같이',src:['photos/class.jpg',remote('Kongnamul (soybean sprout) 2.jpg')]},
+ trip:{cap:'졸업 여행, 온천',src:['photos/trip.jpg',remote('Kongnamul (soybean sprout).jpg')]},
+ lunch:{cap:'점심시간, 아삭이 꿈 이룬 날',src:['photos/lunch.jpg',remote('콩나물국 - Kongnamul Guk - Bean sprout soup.jpg')]}};
+// 미리 불러 두고, 내 폴더에 사진이 없으면 원본 주소를, 그것도 안 되면 찍어 둔 그림을 쓴다
+for(const ph of Object.values(PHOTOS)){const im=new Image(),q=[...ph.src];im.onload=()=>ph.real=im.src;im.onerror=()=>{if(q.length)im.src=q.shift()};im.src=q.shift()}
+const showPhoto=(src,cap,old)=>{$('photo').hidden=true;$('pic').src=src;$('pic').alt=cap;$('cap').textContent=cap;$('photo').classList.toggle('old',!!old);void $('photo').offsetWidth;$('photo').hidden=false};
+function flash(){const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');burst(3200,.05,.9);setTimeout(()=>burst(1800,.07,.8),90)}
+function snapshot(){
+  const d=cv.width/W,s=Math.min(W,H)*d,o=document.createElement('canvas');o.width=o.height=480;
+  o.getContext('2d').drawImage(cv,(cv.width-s)/2,cv.height-s,s,s,0,0,480,480);return o.toDataURL('image/jpeg',.85);
+}
+async function shoot(key){
+  const ph=PHOTOS[key];S.smile=1;await ask(['찰칵']);
+  ph.drawn=snapshot();flash();S.smile=0;$('who').textContent='';$('text').textContent='';
+  await wait(450);showPhoto(ph.drawn,ph.cap);await wait(300);
+}
+async function memory(key,text,reply){
+  const ph=PHOTOS[key];$('who').textContent='';$('text').textContent='';
+  showPhoto(ph.real||ph.drawn,ph.cap,true);await wait(1500);await type('',text);await ask([reply]);
+}
+function darkPhoto(){const o=document.createElement('canvas');o.width=o.height=240;const g=o.getContext('2d'),r=g.createRadialGradient(120,150,5,120,150,130);r.addColorStop(0,'#2b0b09');r.addColorStop(1,'#0c0302');g.fillStyle=r;g.fillRect(0,0,240,240);return o.toDataURL()}
+
+/* ---------- 1막: 첫날 출석 ---------- */
+const roll1={
+ async asak(){const c=await choose('asak','네! 선생님, 저 오늘 1등으로 왔어요!',['잘했어요','어제부터 있었잖아요']);await say('asak',c?'그러니까 1등이죠!':'내일도 1등 할 거예요!');return'출'},
+ async tong(){const c=await choose('tong','네. 선생님, 얘가 자꾸 밀어요.',['누가 밀었어요?','사이좋게 지내요']);await say('tong',c?'좁은데 어떻게 사이가 좋아요.':'다요.');return'출'},
+ async birin(){const c=await choose('birin','……',['비린아?','결석인가?']);by.birin.sleep=false;
+   await say('birin',c?'있어요! 저 있어요!':'어? 저 안 잤어요.');return c?'지':'출'},
+ async root(){const c=await choose('root','네. 선생님, 화장실 가도 돼요?',['다녀와요','쉬는 시간에 가요']);await say('root',c?'쉬는 시간에도 못 가요. 발이 안 떨어져요.':'근데 저 못 움직여요.');return'출'},
+ async daedu(){
+   by.tong.hop=1;S.talk='tong';
+   const c=await choose('daedu','네.',['방금 통통이가 대답했죠?','대두 왔구나'],{as:'최대두?'});
+   await say('tong',c?'…사실 제가 했어요. 대두는 아직 싹이 안 났어요.':'대두가 아직 싹이 안 나서 대답을 못 해요.');
+   mem.next=await choose('','맨 앞에 있는 작은 콩이 대두입니다. 한마디 해 주세요.',['대두야, 조금 늦어도 괜찮아','대두는 내년에 다시 올까?']);
+   S.bean=0;sfx.plop();await say('','대두가 시루 밑으로 쏙 들어갔습니다.');return'결'},
+ async siru(){const c=await choose('siru','네. 저 전학 왔어요. 전에 다니던 데는 누가 뚜껑을 열어서 망했어요.',['무슨 뚜껑?','잘 왔어요']);await say('siru',c?'여기는 뚜껑 없죠?':'…모르시면 됐어요.');return'출'},
+ async dabal(){const c=await choose('dabal','네! 네! 네! 네! 네!',['한 번만 대답해요','목소리가 크네요']);await say('dabal',c?'다섯 명이라서 그래요!':'저희 다섯 명인데요?');return'출'},
+ async meori(){mem.head=await choose('meori','네. 엄마가 학교 가면 머리 조심하래요.',['선생님이 지켜 줄게요','머리를 왜요?']);await say('meori',mem.head?'몰라요. 떼는 사람도 있대요.':'진짜죠? 약속했어요.');return'출'},
+ async sukju(){const c=await choose('sukju','네. 저 콩나물 맞아요.',['아무도 안 물어봤는데…','그래요, 맞아요']);await say('sukju',c?'휴.':'아.');return'출'}
+};
+async function callAll(table,{prompt,extra}){
+  const left=ROSTER.map(s=>s.id);
+  while(left.length){
+    canCall(left);$('who').textContent='';$('text').textContent=prompt;
+    const next=by[left[0]].name,opts=[`${next} 부르기`];if(extra)opts.push(extra.label);
+    const a=await Promise.race([ask(opts),new Promise(r=>pick=r)]);
+    pick=null;only=null;canCall([]);$('acts').innerHTML='';audio();
+    if(a===1){await extra.run();continue}
+    const id=a===0?left[0]:a;left.splice(left.indexOf(id),1);
+    mark(id,await table[id]());
+  }
+}
+
+/* ---------- 2막: 물 주기. S.week 1이 3월, 12가 이듬해 2월 ---------- */
+const month=w=>(Math.floor(w)+1)%12+1+'월';
+const EVENTS={
+ 3:async()=>{const c=await choose('asak','선생님, 스승의 날 축하드려요! 드릴 게 없어서 키를 키웠어요.',['최고의 선물이에요','더 커도 돼요']);await say('asak',c?'얼마나요? 천장까지요?':'내년에도 키워 드릴게요!');},
+ 5:async()=>{await say('','장래 희망을 발표하는 시간입니다.');await say('birin','저는 하루 종일 누워 있고 싶어요.');
+   const c=await choose('asak','저는 커서 국…',['국가대표?','국어 선생님?']);await say('asak',c?'아니에요! 크면 알려 드릴게요.':'비밀이에요! 크면 알려 드릴게요.');},
+ 8:async()=>{mem.where=await choose('meori','선생님, 졸업하면 우리 어디로 가요?',['더 넓은 데로 가요','따뜻한 데로 가요','글쎄…']);
+   await say('meori',['우와, 넓은 데.','따뜻한 데 좋아요.','선생님도 모르는구나.'][mem.where]);},
+ 10:async()=>{const c=await choose('dabal','선생님! 저희 졸업 여행 온천으로 간대요!',['재밌겠다','안 가면 안 될까?']);await say('dabal',c?'왜요? 선생님이 신청하셨잖아요.':'수건 챙겨야지!');}
+};
+function water(to){
+  return new Promise(res=>{
+    $('who').textContent='';$('text').textContent='물을 주면 아이들이 자랍니다. 꾹 누르거나 여러 번 눌러 주세요.';
+    const b=document.createElement('button');b.className='main';b.textContent='물 주기';$('acts').replaceChildren(b);b.focus({preventScroll:true});
+    let hold=false,tail=0;
+    const add=n=>{S.week=Math.min(to,S.week+n);tail=6};
+    const down=e=>{audio();hold=true;add(.8);try{b.setPointerCapture(e.pointerId)}catch(_){}};
+    const up=()=>hold=false;
+    b.onpointerdown=down;b.onpointerup=b.onpointercancel=b.onlostpointercapture=up;b.oncontextmenu=e=>e.preventDefault();
+    b.onclick=e=>{if(e.detail===0){audio();add(.8)}};
+    only=()=>{audio();add(.8)};
+    const iv=setInterval(()=>{
+      if(hold)add(.07);else tail--;
+      S.pour=hold||tail>0?1:0;level(waterGain,S.pour*.3);$('week').textContent=month(S.week);
+      if(S.week>=to){clearInterval(iv);only=null;S.pour=0;level(waterGain,0);$('acts').innerHTML='';res()}
+    },50);
+  });
+}
+
+/* ---------- 3막: 뚜껑 너머 출석 ---------- */
+const M={muffle:750,gain:1.5};
+const roll2={
+ async asak(){await say('asak','네! 저 여기 있어요!',M);return'출'},
+ async tong(){await say('tong','네. 이제 아무도 안 밀어요.',M);return'출'},
+ async birin(){await say('birin','네. 선생님, 졸려요.',M);return'출'},
+ async root(){await say('root','네. 선생님, 저 이제 움직여요!',M);return'출'},
+ async daedu(){await choose('daedu','……',['대두야?'],M);await say('','대답이 없습니다.');return''},
+ async siru(){await say('siru',mem.opened?'네. 저 또 전학 가야 돼요?':'네. 이번엔 뚜껑 열지 마세요. 진짜로요.',M);return'출'},
+ async dabal(){await say('dabal','네! 네! 네. ……네.',M);return'출'},
+ async meori(){await say('meori',mem.head?'네. 선생님은 머리 안 떼셨네요.':'네. 머리 잘 있어요. 약속 지켜 주셨네요.',M);return'출'},
+ async sukju(){await say('sukju','네. 근데 왜 저만 여기 있어요? 애들 언제 와요?');return'출'}
+};
+async function openLid(){
+  mem.opened++;S.lid=0;sfx.lid();level(boilGain,.75);await wait(500);
+  if(mem.opened===1){await say('asak','선생님, 추워요!');await type('siru','제가 뚜껑 얘기했잖아요.')}
+  else await type('tong',mem.opened===2?'선생님, 문 좀 닫아 주세요.':'그냥 선생님도 들어오세요.');
+  await ask(['미안해 (뚜껑 닫기)']);S.lid=1;sfx.lid();level(boilGain,.35);await wait(400);
+}
+
+/* ---------- 3월부터 이듬해 3월까지 ---------- */
+async function semester(){
+  const top=document.querySelector('header'),quiet=()=>{$('who').textContent='';$('text').textContent=''};
+  reset();clearMarks();canCall([]);S.board='';top.hidden=true;$('cover').hidden=false;quiet();
+  $('text').textContent='오늘부터 담임 선생님입니다. 천을 걷으면 아이들이 있습니다.';
+  await ask(['천 걷기']);
+  $('cover').hidden=true;top.hidden=false;sfx.cloth();S.cloth=0;$('week').textContent='3월';S.board='입학을 축하합니다';await wait(500);
+  await say('','아홉 명이 선생님을 기다리고 있었습니다.');
+  await callAll(roll1,{prompt:'이름을 눌러 출석을 불러 주세요.'});
+  await type('asak','선생님, 입학식인데 사진 안 찍어요?');await shoot('class');
+  await say('','사진은 졸업하는 날 같이 보기로 했습니다.');$('photo').hidden=true;
+  S.board='물 잘 마시기';await say('','이제 1년 동안 물을 줄 차례입니다.');
+  for(const w of [3,5,8,10]){await water(w);await EVENTS[w]()}
+  await water(12);S.board='졸업을 축하합니다';
+  await say('','벌써 졸업식 날입니다.');
+  await type('asak','선생님, 저희 이만큼 컸어요!');
+  await ask(['졸업 여행 출발하기']);
+
+  S.scene='pot';S.fire=1;S.board='졸업 여행';clearMarks();level(boilGain,.12);
+  BOILED.forEach((s,i)=>{s.drop=1;s.h=95;setTimeout(()=>{s.drop=0;sfx.plop()},250+i*190)});
+  by.sukju.h=110;quiet();await wait(1900);
+  await say('tong','우와, 온천이다!');
+  await say('meori',['선생님, 진짜 여기가 더 넓어요.','선생님, 진짜 따뜻해요.','아, 여기였구나.'][mem.where]);
+  const c=await choose('asak','선생님은 안 들어와요?',['선생님은 여기 있을게','……']);
+  await type('asak',c?'선생님 표정이 왜 그래요? 웃으면서 사진 찍어 주세요!':'그럼 사진 찍어 주세요!');await shoot('trip');
+  await say('tong','저 눈 감았어요?');$('photo').hidden=true;
+  await type('','아이들에게 인사하고 뚜껑을 닫아 주세요.');
+  await ask(['얘들아, 졸업 축하해'],{deliberate:true});
+  await type('asak','선생님, 안녕히 계세요!');await wait(600);
+  S.lid=1;sfx.lid();level(boilGain,.35);quiet();await wait(1700);
+
+  await say('','졸업장을 주기 전에 마지막으로 출석을 부릅니다.');
+  await callAll(roll2,{prompt:'이름을 불러 주세요.',extra:{label:'뚜껑 열어 보기',run:openLid}});
+  await say('','대두만 대답이 없었습니다.');
+  await ask(['불 끄기']);S.fire=0;level(boilGain,0);quiet();await wait(1400);
+
+  S.scene='bowl';S.board='';$('week').textContent='점심시간';
+  await say('','오늘 점심은 콩나물국입니다.');
+  await type('asak','선생님! 저 국 됐어요! 이것도 찍어 주세요!',{gain:.7});await shoot('lunch');
+  await say('asak','잘 나왔다!',{gain:.7});$('photo').hidden=true;
+  const addRice=async()=>{
+    mem.rice=true;quiet();S.rice=1;await wait(1050);sfx.plop();burst(700,.25,.5);await wait(750);
+    await say('birin','우와, 이불이다.',{gain:.7});
+  };
+  for(const line of ['왜요? 저희 식어요.','밥 말아 드릴까요?']){
+    quiet();$('text').textContent='한 숟갈 드시겠어요?';
+    const opts=mem.rice?['먹는다','못 먹겠다']:['먹는다','밥 말기','못 먹겠다'],pickd=opts[await ask(opts)];
+    if(pickd==='먹는다')break;
+    if(pickd==='밥 말기'){await addRice();break}
+    await say('asak',line,{gain:.7});
+    if(line[0]==='밥'){quiet();await ask(['밥 말기']);await addRice()}
+  }
+  quiet();S.spoon=1;S.eaten=1;sfx.slurp();await wait(900);
+  await type('',mem.rice?'밥까지 말았더니 든든합니다.':'시원합니다.');await ask(['한 숟갈 더']);
+  quiet();S.spoon=1;S.eaten=2;sfx.crunch();await wait(800);
+  if(!await choose('','아삭.',['…아삭이?','그냥 씹는다'])){sfx.crunch();await say('','……아삭.')}
+  quiet();S.spoon=1;S.eaten=3;sfx.slurp();await wait(900);
+  await say('','다 먹었습니다. 출석부를 덮으려는데 한 칸이 비어 있습니다.');
+
+  canCall(['daedu']);$('text').textContent='한 번만 더 불러 볼까요?';
+  await Promise.race([ask(['대두야']),new Promise(r=>pick=r)]);pick=null;only=null;canCall([]);$('acts').innerHTML='';
+  quiet();await wait(2200);
+  const B={muffle:420,gain:2.6},near={...B,as:'최대두 (아주 가까운 곳)'};S.dark=.45;sfx.belly();await wait(500);
+  await type('daedu','네.',near);await ask(['어디야?']);
+  S.scene='belly';S.dark=0;level(boilGain,.18);sfx.belly();quiet();await wait(900);
+  await say('daedu','시루 밑에 있었는데요, 국물이랑 같이 들어왔어요.',B);
+  await say('daedu','여기 깜깜하고 따뜻해요. 시루랑 똑같아요.',B);
+  S.belly=.7;sfx.belly();await wait(1300);
+  await type('daedu',mem.next?'내년까지 안 기다려도 돼요. 저 지금 싹 났어요.':'늦어도 괜찮다고 하셨죠? 저 지금 싹 났어요.',B);
+  await ask(['…그래, 출석']);mark('daedu','출');await wait(500);
+  await type('daedu','선생님, 물 주세요.',B);await ask(['물 한 컵 마시기']);
+  quiet();sfx.slurp();S.belly=1.35;await wait(1500);
+  await say('daedu','감사합니다. 내일도요.',B);level(boilGain,0);
+
+  S.scene='bowl';$('week').textContent='졸업한 날 저녁';
+  await say('','집에 돌아와서, 같이 보기로 한 사진을 꺼냈습니다.');
+  await memory('class','입학식 날입니다. 다들 정말 작았습니다.','누가 아삭이더라');
+  await memory('trip','졸업 여행입니다. 다들 웃고 있었습니다.','분명히 웃고 있었는데');
+  await memory('lunch','점심시간입니다.','……');
+  $('photo').hidden=true;S.dark=.45;sfx.belly();await wait(700);
+  await type('daedu','선생님, 저는 사진이 없어요. 저도 찍어 주세요.',near);await ask(['찰칵']);
+  flash();S.dark=0;$('who').textContent='';$('text').textContent='';await wait(450);showPhoto(darkPhoto(),'최대두');await wait(1200);
+  await type('daedu','잘 나왔어요?',near);await ask(['응, 잘 나왔어']);$('photo').hidden=true;
+
+  const rows=[['김아삭','선생님 덕분에 꿈을 이뤘어요.'],['이통통','이제 자리가 안 좁아요.'],['박비린','드디어 누웠어요.'],
+   ['정뿌리','태어나서 처음 움직여 봤어요.'],['최대두','저는 아직 학교 다녀요. 물 많이 드세요.'],
+   ['한시루',mem.opened?'다음 학교에는 뚜껑이 없으면 좋겠어요.':'저 처음으로 졸업했어요!'],['강다발','저희 다섯 명 다 같이 있어요.'],
+   ['윤머리','머리 안 떼 주셔서 감사합니다.'],['나숙주','저는 언제 데려가요?']];
+  $('sheet').innerHTML='<article><h2>선생님께</h2><p>아이들이 편지를 남겼습니다.</p><dl>'+rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl></article>';
+  $('sheet').hidden=false;quiet();$('text').textContent='편지를 다 읽으면 다시 3월입니다.';await ask(['편지 접기']);
+  $('sheet').hidden=true;
+
+  S.scene='siru';S.crowd=1;S.cloth=1;by.sukju.h=40;S.board='입학을 축하합니다';$('week').textContent='다시 3월';clearMarks();
+  await say('','좋은 선생님이라고 소문이 나서, 올해는 아이들이 조금 많습니다.');
+  S.cloth=0;by.sukju.h=175;sfx.cloth();await wait(900);
+  await say('asak','선생님! 언니 오빠들은 어디 갔어요?',{as:'새로 온 콩'});
+  await type('sukju','온천 갔는데, 아직 안 와요.');
+  await ask(['좋은 데 갔어','……']);
+  quiet();S.dark=.45;sfx.belly();await wait(1500);
+  await type('daedu','네! 여기 좋아요!',near);await wait(1600);
+  S.dark=.8;S.board='';$('week').textContent='끝';quiet();$('text').textContent='오늘도 물 많이 드세요.';$('credit').hidden=false;
+  await ask(['처음부터 다시'],{deliberate:true});$('credit').hidden=true;
+}
+
+/* ---------- 그림 ---------- */
+const cv=$('cv'),c=cv.getContext('2d');let W=0,H=0,now=0,drops=[],steam=[];
+const ease={cloth:1,lid:0,dark:0,belly:0,eaten:0,spoon:0,fire:0,pour:0,shake:0};
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
+const roSize=new ResizeObserver(size);roSize.observe(cv);
+const el=(x,y,a,b,f,r=0)=>{c.beginPath();c.ellipse(x,y,a,b,r,0,7);c.fillStyle=f;c.fill()};
+const line=(w,s,f)=>{c.beginPath();f();c.lineWidth=w;c.strokeStyle=s;c.lineCap='round';c.stroke()};
+const rr=(x,y,w,h,r,f)=>{c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);c.fillStyle=f;c.fill()};
+
+function face(k,{sleep,talk,happy}){
+  const open=talk&&Math.sin(now*28)>-.2;
+  c.lineCap='round';c.strokeStyle=c.fillStyle='#3b2410';c.lineWidth=2.6;
+  for(const x of [-9,9]){c.beginPath();if(sleep||happy){c.arc(x,happy?2:-2,4,happy?Math.PI:0,happy?0:Math.PI);c.stroke()}else{c.arc(x,-1,3.1,0,7);c.fill()}}
+  c.beginPath();if(open)c.ellipse(0,9,4,5,0,0,7),c.fill();else{c.arc(0,6,4,.2,Math.PI-.2);c.stroke()}
+}
+function head(s,o={}){
+  const g=s.thin;c.save();c.scale(s.size,s.size);
+  el(3,4,32,24,g?'#7f9a3c':'#c9901c');el(0,0,32,24,g?'#b9cf62':'#f6c832');
+  c.save();c.beginPath();c.ellipse(0,0,32,24,0,0,7);c.clip();el(-10,-13,20,10,g?'#d5e58c':'#ffe27a',-.3);c.restore();
+  line(2,g?'#8ba544':'#d79f22',()=>{c.moveTo(0,-24);c.quadraticCurveTo(4,-17,1,-12)});
+  face(s,o);c.restore();
+}
+function sprout(s,bx,by0,i){
+  s.hop+=(0-s.hop)*.1;s.vh=(s.vh??s.h)+(s.h-(s.vh??s.h))*.12;s.vd=(s.vd??0)+(s.drop-(s.vd??0))*.16;
+  const sway=calm?0:Math.sin(now*1.3+i*1.7)*7*(s.vh/150),h=s.vh+Math.sin(s.hop*3)*16;
+  const y=by0-s.vd*520,hx=bx+s.lean*h+sway,hy=y-h,w=s.thin?8:15*Math.min(1.1,s.size);
+  const p=d=>()=>{c.moveTo(bx+d,y+46);c.bezierCurveTo(bx+d,y-h*.35,hx-14+d,hy+h*.35,hx+d,hy+8)};
+  line(w+3,'#b9a86f',p(2));line(w,'#f5eccb',p(0));line(w*.3,'#fffbe9',p(-w*.2));
+  c.save();c.translate(hx,hy);c.rotate(s.lean*1.5+(s.sleep?.25:0)+Math.sin(s.hop*6)*.12);head(s,{sleep:s.sleep,talk:S.talk===s.id,happy:S.smile});c.restore();
+  if(S.talk===s.id){c.font="18px Jua,'Malgun Gothic',sans-serif";c.textAlign='center';const tw=c.measureText(s.name).width+18,ty=hy-36*s.size-24;rr(hx-tw/2,ty-4,tw,27,6,'#fffdf2');c.fillStyle='#22201c';c.fillText(s.name,hx,ty+16)}
+}
+function room(){
+  c.fillStyle='#2c6b5d';c.fillRect(-2000,-2000,5000,3000);
+  c.strokeStyle='#37796a';c.lineWidth=3;c.beginPath();
+  for(let x=-1960;x<2700;x+=80){c.moveTo(x,-1500);c.lineTo(x,470)}for(let y=470;y>-1500;y-=80){c.moveTo(-2000,y);c.lineTo(3000,y)}c.stroke();
+  c.fillStyle='#c5864a';c.fillRect(-2000,470,5000,1500);c.fillStyle='#e0a565';c.fillRect(-2000,470,5000,12);
+  c.fillStyle='#ad713a';for(let i=0;i<5;i++)c.fillRect(-2000,506+i*i*9+i*18,5000,3);
+  if(S.board){rr(196,-6,328,86,4,'#8d5a2e');rr(205,3,310,68,2,'#203f37');c.fillStyle='#f3f1e2';c.font="34px Jua,'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText(S.board,360,49)}
+}
+function vessel(metal,inner,plants){
+  const x=360,y=330,rx=metal?235:228,ry=36,b=metal?498:505,bw=metal?222:165;
+  if(!metal)el(x+18,b+4,bw+36,20,'#8f5b2c');
+  if(metal){for(const d of [-1,1])line(15,'#7f8988',()=>{c.moveTo(x+d*(rx-4),375);c.bezierCurveTo(x+d*(rx+46),368,x+d*(rx+46),420,x+d*(rx-6),415)})}
+  el(x,y,rx,ry,metal?'#b9c3c1':'#8a4a31');el(x,y+3,rx-13,ry-8,inner);plants();
+  const shape=()=>{c.beginPath();c.moveTo(x-rx,y);c.ellipse(x,y,rx,ry,0,Math.PI,0,true);c.quadraticCurveTo(x+(metal?rx:rx-8),b-30,x+bw,b);c.quadraticCurveTo(x,b+22,x-bw,b);c.quadraticCurveTo(x-(metal?rx:rx-8),b-30,x-rx,y);c.closePath()};
+  shape();c.fillStyle=metal?'#aab5b3':'#7a3d28';c.fill();c.save();shape();c.clip();
+  c.fillStyle=metal?'#8a9694':'#5f2d1d';c.beginPath();c.ellipse(x+190,430,120,190,0,0,7);c.fill();
+  c.fillStyle=metal?'#d4dcda':'#9c573b';c.beginPath();c.ellipse(x-170,420,20,90,.12,0,7);c.fill();
+  if(!metal)for(const yy of [405,422])line(4,'#5f2d1d',()=>{c.ellipse(x,yy,rx,34,0,.05,Math.PI-.05)});
+  c.restore();line(9,metal?'#dfe6e4':'#a35d40',()=>c.ellipse(x,y,rx-3,ry,0,0.02,Math.PI-.02));
+}
+function drawSiru(){
+  vessel(false,'#2b1610',()=>{
+    if(S.crowd){sprout(by.sukju,425,322,8);for(let r=0;r<5;r++)for(let i=0;i<9;i++){const x=360+(i-4)*43+(r%2?20:0)-10,y=312+r*11+(calm?0:Math.sin(now*2+i*2+r)*2);c.save();c.translate(x,y);c.scale(.72,.72);head({size:1},{talk:S.talk==='asak'&&r===4&&i===4});c.restore()}return}
+    [0,1].forEach(r=>PLANTS.forEach((s,i)=>{if(s.row===r)sprout(s,360+s.x,322+r*24,i)}));
+    ease.bean??=1;ease.bean+=(S.bean-ease.bean)*.06;
+    if(ease.bean>.02){c.save();c.translate(360+(1-ease.bean)*60,346+(1-ease.bean)*130);c.rotate((1-ease.bean)*5);head({size:.8},{sleep:true});c.restore()}
+  });
+  if(ease.cloth>.01){const q=1-ease.cloth,y=-q*560;c.save();c.translate(q*120,y);c.rotate(q*.3);c.fillStyle='#1c1b20';c.beginPath();c.moveTo(112,430);c.quadraticCurveTo(110,250,200,236);c.quadraticCurveTo(360,212,520,236);c.quadraticCurveTo(612,250,608,430);
+    for(let i=0;i<8;i++)c.quadraticCurveTo(577-i*62,450+(i%2)*14,546-i*62,424);c.closePath();c.fill();
+    for(const x of [190,290,400,505])line(5,'#33313a',()=>{c.moveTo(x,262);c.quadraticCurveTo(x-14,340,x-6,412)});c.restore()}
+  if(ease.pour>.02){const t=ease.pour;c.save();c.translate(360,-150+t*215);
+    line(44,'#e3a982',()=>{c.moveTo(190,-190);c.quadraticCurveTo(150,-60,78,-14)});el(76,-10,32,24,'#efbb96');
+    c.fillStyle='#b82c1f';c.beginPath();c.moveTo(-96,-30);c.quadraticCurveTo(-60,52,10,40);c.quadraticCurveTo(66,30,70,-22);c.closePath();c.fill();el(-13,-27,83,17,'#e0503d');el(-18,-25,68,11,'#7fc0cf');c.restore();
+    if(S.pour)for(let i=0;i<4;i++)drops.push({x:250+Math.random()*190,y:75,v:5+Math.random()*4})}
+}
+function drawPot(){
+  c.save();c.translate(640,398);c.scale(.24,.24);c.translate(-360,-330);vessel(false,'#2b1610',()=>sprout(by.sukju,360,330,8));c.restore();
+  rr(150,518,420,26,8,'#3b3f42');c.save();c.translate(0,18);
+  if(ease.fire>.03)for(let i=0;i<13;i++){const x=180+i*30,h=(20+(calm?0:Math.sin(now*17+i*2.1)*6))*ease.fire;c.fillStyle='#3f7fe0';c.beginPath();c.moveTo(x-11,504);c.quadraticCurveTo(x-6,504-h,x,504-h*1.3);c.quadraticCurveTo(x+7,504-h,x+11,504);c.fill();el(x,501,4,h*.35,'#bfe2ff')}
+  c.restore();c.save();c.translate(0,-34);
+  const sh=calm?0:Math.sin(now*60)*ease.shake*5;
+  vessel(true,'#a9cfcb',()=>{if(ease.lid<.85)[0,1].forEach(r=>BOILED.forEach((s,i)=>{if(s.row===r)sprout(s,360+s.x*.98,326+r*22,i)}))});
+  const y=326-(1-ease.lid)*470+sh*.6;if(ease.lid>.03){c.save();c.translate(360+sh,y);
+    c.fillStyle='#c3cdcb';c.beginPath();c.moveTo(-240,0);c.quadraticCurveTo(-200,-72,0,-78);c.quadraticCurveTo(200,-72,240,0);c.ellipse(0,0,240,36,0,0,Math.PI);c.fill();
+    c.fillStyle='#98a4a2';c.beginPath();c.moveTo(240,0);c.quadraticCurveTo(205,-70,40,-77);c.quadraticCurveTo(150,-40,150,28);c.quadraticCurveTo(226,18,240,0);c.fill();
+    line(9,'#e7eceb',()=>{c.moveTo(-190,-22);c.quadraticCurveTo(-150,-56,-70,-62)});rr(-32,-104,64,26,9,'#2a2c2e');rr(-20,-99,30,6,3,'#5b6063');c.restore()}
+  c.restore();
+  if(S.fire&&!calm&&Math.random()<(S.lid?.2:.45))steam.push({x:S.lid?(Math.random()<.5?130:590):180+Math.random()*360,y:276,a:.5,r:12+Math.random()*16});
+}
+function drawBowl(){
+  const x=360,y=350;el(x+20,y+128,220,34,'#8f5b2c');
+  c.fillStyle='#e6e3d8';c.beginPath();c.moveTo(x-250,y);c.bezierCurveTo(x-230,y+150,x-110,y+150,x,y+150);c.bezierCurveTo(x+110,y+150,x+230,y+150,x+250,y);c.fill();
+  c.fillStyle='#c6c3b6';c.beginPath();c.moveTo(x+250,y);c.bezierCurveTo(x+230,y+150,x+110,y+150,x,y+150);c.quadraticCurveTo(x+170,y+110,x+170,y);c.fill();
+  line(7,'#2f66a8',()=>c.ellipse(x,y+26,243,88,0,.12,Math.PI-.12));
+  el(x,y,250,98,'#faf8f0');el(x,y+6,228,84,'#d8d4c4');
+  const left=1-ease.eaten/3;
+  if(left>.04){const k=.62+.38*left;c.save();c.beginPath();c.ellipse(x,y+8+(1-left)*10,224*k,80*k,0,0,7);c.fillStyle='#e9cf78';c.fill();c.clip();el(x-70,y-30,120,28,'#f3e09b');
+    const inR=Math.max(0,Math.min(1,(riceT-.62)/.14));
+    const n=Math.ceil(7*left-.15);
+    for(const pass of [0,1]){if(pass){
+    if(inR){el(x+5,y+26,150*k*inR,48*k*inR,'#cbb469');
+      for(const [dx,dy,r] of [[-92,10,46],[90,12,48],[-45,24,54],[42,26,56],[0,8,66],[-60,-16,42],[58,-18,44],[0,-24,46]])el(x+dx*k,y+dy*k,r*k*inR,r*.62*k*inR,'#fbfaf3');
+      for(let i=0;i<54;i++){const a=i*2.4,q=Math.sqrt(i/54)*122*k*inR;el(x+Math.cos(a)*q,y+Math.sin(a)*q*.36,6,3.2,i%3?'#e6e2d2':'#ffffff',i*1.3)}}
+    }
+    for(let i=0;i<n;i++){const a=i*.9+.4,q=k*(i%2?.62:.48),bob=calm?0:Math.sin(now*1.5+i)*3,hx=x+Math.cos(a)*200*q,hy=y+8+Math.sin(a)*74*q+bob;
+      if(!pass)line(12,'#f7f0d4',()=>{c.moveTo(hx,hy);c.quadraticCurveTo(hx-40*Math.cos(a),hy+36,hx-120*Math.cos(a+.5),hy+14)});else{c.save();c.translate(hx,hy);c.scale(.95,.82);head(BOILED[i],{happy:true,talk:S.talk===BOILED[i].id});c.restore()}}}
+    if(inR)for(let i=0;i<22;i++){const a=i*2.4+1,q=(150+i*37%62)*k;el(x+Math.cos(a)*q,y+8+Math.sin(a)*q*.38,6,3.2,'#fffef8',i)}
+    for(let i=0;i<9;i++)line(6,i%3?'#4f9a3e':'#cf3626',()=>{const px=x+Math.cos(i*2.4)*170*k,py=y+10+Math.sin(i*2.4)*58*k;c.arc(px,py,6,i,i+4)});c.restore()}
+  if(riceT>0&&riceT<1){ // 밥공기가 들어와 기울고, 밥이 떨어지고, 나간다
+    const go=v=>v*v*(3-2*v),c01=v=>Math.max(0,Math.min(1,v)),inn=go(c01(riceT/.28)),tip=go(c01((riceT-.28)/.2)),out=go(c01((riceT-.8)/.2)),fall=c01((riceT-.46)/.18);
+    const lump=(s)=>{el(0,0,66*s,38*s,'#f3f0e2');el(-4,-7,58*s,30*s,'#ffffff');for(let i=0;i<16;i++){const a=i*2.4,q=Math.sqrt(i/16)*46*s;el(Math.cos(a)*q,-4+Math.sin(a)*q*.5,6,3.2,'#e2ddcb',i)}};
+    if(fall>0&&riceT<.66){c.save();c.translate(x,y-150+fall*fall*150);lump(1);c.restore()}
+    c.save();c.translate(x+150+(1-inn)*330+out*330,y-205);c.rotate(-tip*1.75);
+    c.fillStyle='#f4f1e6';c.beginPath();c.moveTo(-82,-10);c.quadraticCurveTo(-70,66,-26,70);c.lineTo(26,70);c.quadraticCurveTo(70,66,82,-10);c.fill();
+    c.fillStyle='#d3cfbf';c.beginPath();c.moveTo(82,-10);c.quadraticCurveTo(70,66,26,70);c.lineTo(8,70);c.quadraticCurveTo(44,50,46,-10);c.fill();
+    line(5,'#2f66a8',()=>{c.moveTo(-76,14);c.quadraticCurveTo(0,32,76,14)});el(0,-10,82,19,'#dcd8c9');
+    if(!fall){c.translate(0,-18);lump(1.08)}c.restore();
+  }
+  const t=Math.sin(Math.min(1,ease.spoon)*Math.PI);c.save();c.translate(620-t*190,430-t*130);c.rotate(-.5-t*.4);line(13,'#c9cfd0',()=>{c.moveTo(0,0);c.lineTo(24,150)});el(-3,-18,27,37,'#dfe4e4',-.1);el(-3,-16,19,28,t>.2?'#e9cf78':'#b4bcbd',-.1);c.restore();
+  if(left>.4&&!calm&&Math.random()<.2)steam.push({x:220+Math.random()*280,y:300,a:.35,r:14});
+}
+function drawBelly(){
+  c.fillStyle='#4a1414';c.fillRect(-2000,-2000,5000,5000);
+  for(let i=6;i>0;i--){const p=calm?0:Math.sin(now*1.1-i*.5)*10;el(360,330,90+i*95+p,60+i*70+p,['#8a2f28','#7e2a25','#712521','#64201d','#581b19','#4f1716'][i-1])}
+  el(360,448,190,40,'#e0b65a');el(330,440,110,14,'#eccb7c');
+  const g=ease.belly,h=g*150,sw=calm?0:Math.sin(now*1.4)*8*g;
+  line(19,'#b9a86f',()=>{c.moveTo(362,445);c.quadraticCurveTo(350,445-h*.5,362+sw,425-h)});line(16,'#f5eccb',()=>{c.moveTo(360,445);c.quadraticCurveTo(348,445-h*.5,360+sw,425-h)});
+  c.save();c.translate(360+sw,420-h);head({size:1.7},{talk:S.talk==='daedu'});c.restore();
+}
+let last=0,riceT=0;
+function frame(t){
+  requestAnimationFrame(frame);now=t/1000;if(!W||!H||!S)return;const f=Math.min(3,(t-last)/16.7||1);last=t;
+  for(const k of ['cloth','lid','dark','belly','eaten','fire','pour'])ease[k]+=(S[k]-ease[k])*Math.min(1,(k==='lid'?.16:k==='belly'?.035:.07)*f);
+  riceT=S.rice?Math.min(1,riceT+.0105*f):0;
+  if(S.spoon){ease.spoon=0;S.spoon=0}ease.spoon=Math.min(1,ease.spoon+.02*f);if(S.shake){ease.shake=1;S.shake=0}ease.shake*=.92;
+  if(S.scene==='siru'&&!S.crowd)PLANTS.forEach(s=>s.h=26+(S.week-1)/11*(s.row?125:168)+(s.row?0:22));
+  const k=Math.min(W/620,H/590);c.save();c.translate(W/2,H);c.scale(k,k);c.translate(-360,-545);
+  if(S.scene==='belly')drawBelly();else{room();({siru:drawSiru,pot:drawPot,bowl:drawBowl})[S.scene]()}
+  drops=drops.filter(d=>{d.y+=d.v*f;d.v+=.35*f;line(4,'#a8dbe6',()=>{c.moveTo(d.x,d.y);c.lineTo(d.x,d.y+12)});return d.y<335});
+  steam=steam.filter(p=>{p.y-=1.3*f;p.r+=.35*f;p.a-=.006*f;if(p.a<=0)return false;el(p.x+Math.sin(p.y/30)*9,p.y,p.r,p.r,`rgba(255,255,255,${p.a*.5})`);return true});
+  if(S.scene==='belly')steam=[];
+  c.restore();if(ease.dark>.01){c.fillStyle=`rgba(20,6,4,${ease.dark})`;c.fillRect(0,0,W,H)}
+}
+reset();requestAnimationFrame(frame);
+(async()=>{for(;;)await semester()})();
+}
+</script>
+</body>
+</html>
